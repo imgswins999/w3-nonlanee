@@ -35,7 +35,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        title: Text('Users'),
       ),
       body: FutureBuilder<List<User>>(
         future: ApiService.fetchUser(),
@@ -54,17 +54,23 @@ class _MyHomePageState extends State<MyHomePage> {
             itemBuilder: (context, index) {
               final user = users[index];
               return Container(
-                padding: EdgeInsets.symmetric(horizontal: 30),
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                width: double.infinity,
+                color: Colors.black,
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Image.network(user.avatar, width: 50),
+                    Image.network(user.avatar, width: 100),
                     SizedBox(width: 20),
                     Container(
+                      width: 250,
+                      padding: EdgeInsets.all(20),
+                      color: Colors.teal[100],
                       child: Column(
                         children: [
                           Text('Name :  ${user.name}'),
                           Text('Age : ${user.age.toString()}'),
-                          Text('Birthdate : ${user.birthdate}'),
+                          Text(user.birthdate),
                           Text('City : ${user.city}'),
                         ],
                       ),

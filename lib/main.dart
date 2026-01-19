@@ -56,31 +56,43 @@ class _MyHomePageState extends State<MyHomePage> {
               return Container(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 width: double.infinity,
-                color: Colors.black,
+                color: Colors.yellow[700],
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Image.network(user.avatar, width: 100),
+                    Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.teal.shade200,
+                          width: 2,
+                        ),
+                      ),
+
+                      child: CircleAvatar(
+                        radius: 40,
+                        backgroundColor: Colors.grey[200],
+                        backgroundImage: NetworkImage(user.avatar),
+                      ),
+                    ),
+
                     SizedBox(width: 20),
                     Container(
                       width: 250,
                       padding: EdgeInsets.all(20),
-                      color: Colors.teal[100],
                       child: Column(
                         children: [
-                          Text('Name :  ${user.name}'),
+                          Text('Name :  ${user.name} ',style: TextStyle(fontSize: 18,fontWeight: FontWeight.w800),),
                           Text('Age : ${user.age.toString()}'),
                           Text(user.birthdate),
                           Text('City : ${user.city}'),
                         ],
                       ),
                     ),
-                    SizedBox(height: 150,)
-
+                    SizedBox(height: 150),
                   ],
                 ),
               );
-
             },
           );
         },
